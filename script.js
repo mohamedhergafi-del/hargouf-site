@@ -17,10 +17,34 @@ const CONFIG = {
     { file: "IMG_3595.jpg", fr: "L’instant",      en: "The moment" },
     { file: "IMG_3589.jpg", fr: "La signature",   en: "The signature" }
   ],
-  // Captures d'avis (dossier /avis)
-  avis: [
-    "IMG_8056.PNG","IMG_7430.PNG","IMG_4140.PNG","IMG_2362.jpg","IMG_8055.PNG","IMG_2456.PNG",
-    "IMG_2407.PNG","IMG_7530.PNG","IMG_7408.PNG","IMG_0813.jpg","IMG_0812.jpg"
+  // Avis clients (anonymes), affichés tels quels, sans traduction
+  // Avis vocaux : mettez les fichiers .mp3 ou .m4a dans le dossier /audio puis listez-les ici
+  audioReviews: [
+    // { file: "audio/avis-1.mp3" },
+    // { file: "audio/avis-2.mp3" }
+  ],
+  reviews: [
+    { q: "Tu as fait sensation auprès de tout le monde. Tu as été à l’écoute, disponible, patient, gentil, performant et super pro. Je recommande à 1000 %. Ce que tu proposes, c’est moderne, c’est tout ce qu’il manque au mariage tunisien.",
+      dir: "ltr",
+      whoFr: "Message reçu", whoEn: "Message received" },
+    { q: "تعدات سهرية تهبل برشا، جو، والناس الكل تشطح وعاملة كيف. ربي يباركلك ويوفقك",
+      dir: "rtl",
+      whoFr: "La mère de la mariée", whoEn: "The bride’s mother" },
+    { q: "انت خدمت خدمة متاع محترفين… عطيت الثقة في ولدي و كنتي الي اختاروكم وفعلا كانت سهرة رائعة جدا وبشهادة الحاضرين. موفقين وإن شاء الله من حسن إلى أحسن… برافو",
+      dir: "rtl",
+      whoFr: "Commentaire Instagram", whoEn: "Instagram comment" },
+    { q: "Merci beaucoup pour l’ambiance d’hier soir, c’était vraiment top. Bravo à toi et à toute l’équipe.",
+      dir: "ltr",
+      whoFr: "Message reçu", whoEn: "Message received" },
+    { q: "Mella jaw w mella soirée w mella Hargouf !",
+      dir: "ltr",
+      whoFr: "Message reçu", whoEn: "Message received" },
+    { q: "Je confirme, walah tfarajt al show mte3ek… ameltou magnifique. Bonne continuation.",
+      dir: "ltr",
+      whoFr: "Message reçu", whoEn: "Message received" },
+    { q: "Chapeau, soirée 10/10",
+      dir: "ltr",
+      whoFr: "Message reçu", whoEn: "Message received" }
   ]
 };
 /* ================================================== */
@@ -110,12 +134,52 @@ CONFIG.gallery.forEach((g) => {
   fig.onclick = () => openBox(img.src, cap.textContent);
   $("#gallery").appendChild(fig);
 });
-addImages(CONFIG.avis, "avis", $("#avisList"));
+CONFIG.reviews.forEach((r, i) => {
+  const card = document.createElement("article");
+  card.className = "review" + (i === 0 ? " featured" : "");
+  const q = document.createElement("blockquote");
+  q.className = "q"; q.textContent = r.q; q.dir = r.dir; if (r.dir === "rtl") q.lang = "ar";
+  const who = document.createElement("p");
+  who.className = "who"; who.dataset.fr = r.whoFr; who.dataset.en = r.whoEn; who.textContent = r.whoFr;
+  card.append(q, who);
+  $("#reviews").appendChild(card);
+});
 
 const box = $("#lightbox");
 function openBox(src, caption = "") { $("img", box).src = src; $("figcaption", box).textContent = caption; box.hidden = false; }
 box.addEventListener("click", () => (box.hidden = true));
 addEventListener("keydown", (e) => e.key === "Escape" && (box.hidden = true));
+
+/* --- Avis vocaux --- */
+const players = [];
+CONFIG.audioReviews.forEach((a) => {
+  const card = document.createElement("article");
+  card.className = "review voice";
+  const audio = new Audio();
+  audio.preload = "metadata"; audio.src = a.file;
+  audio.addEventListener("error", () => card.remove());
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "play"; btn.setAttribute("aria-label", "Play");
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const bar = document.createElement("div"); bar.className = "bar"; bar.innerHTML = "<i></i>";
+  const time = document.createElement("span"); time.className = "time"; time.textContent = "0:00";
+  const who = document.createElement("p");
+  who.className = "who"; who.dataset.fr = "Message vocal"; who.dataset.en = "Voice message"; who.textContent = "Message vocal";
+  const row = document.createElement("div"); row.className = "vrow"; row.append(btn, bar, time);
+  card.append(row, who);
+  $("#reviews").appendChild(card);
+  const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  audio.addEventListener("loadedmetadata", () => { time.textContent = fmt(audio.duration || 0); });
+  audio.addEventListener("timeupdate", () => { bar.firstChild.style.width = `${(audio.currentTime / (audio.duration || 1)) * 100}%`; time.textContent = fmt(audio.currentTime); });
+  audio.addEventListener("ended", () => { btn.classList.remove("on"); bar.firstChild.style.width = "0%"; });
+  btn.onclick = () => {
+    if (audio.paused) { players.forEach((p) => p.pause()); audio.play().catch(() => {}); btn.classList.add("on"); }
+    else { audio.pause(); btn.classList.remove("on"); }
+  };
+  audio.addEventListener("pause", () => btn.classList.remove("on"));
+  bar.onclick = (e) => { const r = bar.getBoundingClientRect(); if (audio.duration) audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration; };
+  players.push(audio);
+});
 
 /* --- Apparition douce --- */
 document.querySelectorAll(".sec .wrap > *, .hero > *").forEach((el) => el.classList.add("reveal"));

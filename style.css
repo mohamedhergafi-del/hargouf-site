@@ -107,11 +107,26 @@ h2.center{text-align:center;margin-bottom:44px}
 @media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}}
 
 /* AVIS */
-.avis{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 22px;scroll-snap-type:x mandatory}
-.avis:empty{display:none}
-.avis::-webkit-scrollbar{height:6px}.avis::-webkit-scrollbar-thumb{background:#c9a24b55;border-radius:9px}
-.avis img{flex:0 0 auto;height:420px;width:auto;border-radius:12px;border:1px solid #c9a24b40;scroll-snap-align:start;cursor:zoom-in;box-shadow:0 14px 34px #0009}
-@media(max-width:600px){.avis img{height:340px}}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{position:relative;display:flex;flex-direction:column;padding:34px 28px 26px;border:1px solid #c9a24b40;border-radius:12px;background:linear-gradient(160deg,#1c0b12,#0d080b);box-shadow:0 18px 40px #0008}
+.review::before{content:"“";position:absolute;top:2px;left:20px;font-family:var(--serif);font-size:5rem;line-height:1;color:var(--gold);opacity:.35}
+.review.featured{grid-column:1/-1;padding:46px 44px 34px;background:linear-gradient(160deg,var(--wine),#150a0e);border-color:#c9a24b66}
+.review .q{font-family:var(--serif);font-size:1.3rem;line-height:1.55;color:var(--ivory);margin-top:10px;flex:1}
+.review.featured .q{font-size:clamp(1.4rem,2.6vw,2rem);font-style:italic;max-width:900px}
+.review .q[dir=rtl]{font-family:'Noto Naskh Arabic',serif;font-size:1.35rem;line-height:1.9;text-align:right}
+.review .who{margin:18px 0 0;padding-top:14px;border-top:1px solid #c9a24b30;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-2)}
+/* Avis vocaux */
+.review.voice{justify-content:center;padding:30px 24px 22px}
+.review.voice::before{display:none}
+.vrow{display:flex;align-items:center;gap:14px}
+.play{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a1206;box-shadow:0 0 0 6px #c9a24b22;transition:.2s}
+.play:hover{transform:scale(1.06)}
+.play.on svg{display:none}
+.play.on::after{content:"";width:14px;height:16px;border-left:4px solid #1a1206;border-right:4px solid #1a1206}
+.bar{flex:1;height:6px;border-radius:9px;background:#c9a24b33;cursor:pointer;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.time{font-size:.75rem;letter-spacing:.1em;color:var(--gold-2);min-width:38px;text-align:right}
+@media(max-width:860px){.reviews{grid-template-columns:1fr}.review.featured{padding:40px 26px 28px}}
 
 /* CONTACT */
 .contact{background:radial-gradient(100% 120% at 50% 100%,#4a0b1c,var(--black) 70%)}
