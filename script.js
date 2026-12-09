@@ -8,9 +8,12 @@ const CONFIG = {
   betounsiReels: ["videos/betounsi-1.mp4", "videos/betounsi-2.mp4"],
   // Photos (dossier /img). Celles qui n'existent pas sont simplement ignorées.
   gallery: [
-    "IMG_5179.JPG","IMG_5180.JPG","IMG_5181.JPG",
-    "IMG_2182.PNG","IMG_2120.JPG","IMG_3595.jpg","IMG_3587.jpg","IMG_3589.jpg",
-    "IMG_2132.jpg","IMG_3594.jpg","IMG_2118.jpg","IMG_3588.jpg"
+    { file: "IMG_2118.jpg", fr: "L’énergie",      en: "The energy" },
+    { file: "IMG_2120.JPG", fr: "Le rythme",      en: "The rhythm" },
+    { file: "IMG_2132.jpg", fr: "La scène",       en: "The stage" },
+    { file: "IMG_3588.jpg", fr: "Le public",      en: "The audience" },
+    { file: "IMG_3595.jpg", fr: "L’instant",      en: "The moment" },
+    { file: "IMG_3589.jpg", fr: "La signature",   en: "The signature" }
   ],
   // Captures d'avis (dossier /avis)
   avis: [
@@ -90,11 +93,22 @@ function addImages(list, dir, host) {
     host.appendChild(img);
   });
 }
-addImages(CONFIG.gallery, "img", $("#gallery"));
+CONFIG.gallery.forEach((g) => {
+  const fig = document.createElement("figure");
+  const img = new Image();
+  img.loading = "lazy"; img.decoding = "async"; img.alt = g.fr;
+  img.onerror = () => fig.remove();
+  img.src = `img/${g.file}`;
+  const cap = document.createElement("figcaption");
+  cap.dataset.fr = g.fr; cap.dataset.en = g.en; cap.textContent = g.fr;
+  fig.append(img, cap);
+  fig.onclick = () => openBox(img.src, cap.textContent);
+  $("#gallery").appendChild(fig);
+});
 addImages(CONFIG.avis, "avis", $("#avisList"));
 
 const box = $("#lightbox");
-function openBox(src) { $("img", box).src = src; box.hidden = false; }
+function openBox(src, caption = "") { $("img", box).src = src; $("figcaption", box).textContent = caption; box.hidden = false; }
 box.addEventListener("click", () => (box.hidden = true));
 addEventListener("keydown", (e) => e.key === "Escape" && (box.hidden = true));
 
