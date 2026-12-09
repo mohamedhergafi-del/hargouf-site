@@ -20,8 +20,9 @@ const CONFIG = {
   // Avis clients (anonymes), affichés tels quels, sans traduction
   // Avis vocaux : mettez les fichiers .mp3 ou .m4a dans le dossier /audio puis listez-les ici
   audioReviews: [
-    // { file: "audio/avis-1.mp3" },
-    // { file: "audio/avis-2.mp3" }
+    { file: "audio/avis-1.mp3" },
+    { file: "audio/avis-2.mp3" },
+    { file: "audio/avis-3.mp3" }
   ],
   reviews: [
     { q: "Tu as fait sensation auprès de tout le monde. Tu as été à l’écoute, disponible, patient, gentil, performant et super pro. Je recommande à 1000 %. Ce que tu proposes, c’est moderne, c’est tout ce qu’il manque au mariage tunisien.",
