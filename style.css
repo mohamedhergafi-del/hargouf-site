@@ -131,4 +131,18 @@ h2.center{text-align:center;margin-bottom:44px}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-glow,.scroll{animation:none}html{scroll-behavior:auto}}
+
+/* Logo à fond noir : le noir devient transparent sur le site sombre */
 .brand img,.hero-logo{mix-blend-mode:screen}
+
+/* --- Ajustements v2 --- */
+/* Logo à fond noir/gris foncé : on durcit le contraste pour effacer le voile gris, puis le noir devient transparent */
+.brand img,.hero-logo{mix-blend-mode:screen;filter:contrast(1.6)}
+
+/* Téléphone : textes plus haut, vidéo en bandeau (non coupée) sous les boutons */
+@media(max-width:700px){
+  .hero{justify-content:flex-start;padding-top:78px;padding-bottom:36px}
+  .hero-logo{height:64px;margin-bottom:14px}
+  .hero-video{position:relative;order:10;max-width:none;width:calc(100% + 48px);height:auto;aspect-ratio:16/9;object-fit:cover;opacity:1;margin:30px -24px 0;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+  .scroll{display:none}
+}
