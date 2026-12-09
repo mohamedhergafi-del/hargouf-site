@@ -38,7 +38,7 @@
 
 <!-- HERO -->
 <section class="hero">
-  <video class="hero-video" src="videos/hero.mp4" autoplay muted loop playsinline preload="metadata" onerror="this.remove()"></video>
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata"><source src="videos/hero.mp4" type="video/mp4"><source src="videos/hero.MP4" type="video/mp4"></video>
   <div class="hero-shade"></div>
   <div class="hero-glow"></div>
   <img class="hero-logo" src="img/logo.png" alt="" onerror="this.remove()">
@@ -63,7 +63,7 @@
       <p data-fr="À travers son énergie, sa présence scénique et sa maîtrise des rythmes, il propose une expérience vivante qui rassemble, surprend et fait vibrer le public." data-en="Through his energy, stage presence and mastery of rhythm, he offers a living experience that brings people together, surprises and moves the audience.">À travers son énergie, sa présence scénique et sa maîtrise des rythmes, il propose une expérience vivante qui rassemble, surprend et fait vibrer le public.</p>
       <a class="btn ghost" href="#parcours" data-fr="Découvrir mon parcours" data-en="Discover my journey">Découvrir mon parcours</a>
     </div>
-    <figure class="portrait"><img src="img/IMG_5179.JPG" alt="HARGOUF" onerror="this.parentElement.classList.add('empty')"></figure>
+    <figure class="portrait"><img id="portraitImg" alt="HARGOUF" onerror="this.parentElement.classList.add('empty')"></figure>
   </div>
 </section>
 

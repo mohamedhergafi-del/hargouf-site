@@ -1,6 +1,8 @@
 /* ============ RÉGLAGES (modifiez ici) ============ */
 const CONFIG = {
   whatsapp: "21624700799",
+  // Photo du bloc « Plus qu'un rythme » (dossier /img)
+  portrait: "IMG_8097.JPG",
   // Id YouTube du grand show (ex : "dQw4w9WgXcQ"). Laisser "" pour ne rien afficher.
   showYoutubeId: "",
   // Reels du site : mettez les fichiers dans le dossier /videos puis listez-les ici.
@@ -24,6 +26,9 @@ const CONFIG = {
 /* ================================================== */
 
 const $ = (s, r = document) => r.querySelector(s);
+
+/* --- Portrait --- */
+$("#portraitImg").src = `img/${CONFIG.portrait}`;
 
 /* --- Langue --- */
 let lang = "fr"; // le français est la langue principale
