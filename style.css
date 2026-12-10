@@ -201,3 +201,18 @@ h2.center{text-align:center;margin-bottom:44px}
   .hero .btn,.hero .cta{position:relative;z-index:1}
   #intro.sec{padding-top:44px}
 }
+
+/* --- Page Soirées (vidéos YouTube) --- */
+.vblock{margin-top:46px}
+.vblock[hidden]{display:none}
+.vh{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--gold-2);letter-spacing:.08em;margin-bottom:18px;text-align:center}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vgrid.one{grid-template-columns:1fr;max-width:860px;margin:0 auto}
+.vcard{position:relative;display:block;width:100%;aspect-ratio:9/16;border:1px solid #c9a24b33;border-radius:14px;overflow:hidden;background:#120a0e;padding:0;cursor:pointer}
+.vcard.wide{aspect-ratio:16/9;grid-column:1/-1;max-width:860px;margin:0 auto}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.vcard:hover img{transform:scale(1.04)}
+.vcard.live{border:0}
+.vplay{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 6px 24px #0008}
+.vplay::after{content:"";position:absolute;left:25px;top:19px;border-left:19px solid #1a0a10;border-top:13px solid transparent;border-bottom:13px solid transparent}
+@media(max-width:860px){.vgrid{grid-template-columns:repeat(2,1fr);gap:12px}}
