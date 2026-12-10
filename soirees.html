@@ -52,7 +52,7 @@
     <div class="wrap">
       <a class="back" href="index.html#performances" data-fr="← Retour au site" data-en="← Back to the site">← Retour au site</a>
       <h1 class="avis-title" data-fr="Les soirées" data-en="The shows">Les soirées</h1>
-      <p class="sub center" data-fr="Montages et moments live. Touchez une vidéo pour la lancer." data-en="Highlights and live moments. Tap a video to play it.">Montages et moments live. Touchez une vidéo pour la lancer.</p>
+      <p class="sub center" data-fr="Montages et moments live. Appuyez sur ▶ pour lancer une vidéo." data-en="Highlights and live moments. Press ▶ to play a video.">Montages et moments live. Touchez une vidéo pour la lancer.</p>
 
       <div class="vblock" id="blkShowreel" hidden>
         <h2 class="vh" data-fr="Showreel" data-en="Showreel">Showreel</h2>
@@ -96,20 +96,40 @@ var VIDEOS = {
   live:     ["POW72AnMxEQ","_n3nRo9uHaY"]
 };
 (function(){
+  var apiReady=false, queue=[];
+  window.onYouTubeIframeAPIReady=function(){apiReady=true;queue.forEach(function(f){f()});queue=[]};
+  var t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t);
+
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); e.target._init(); } });
+  },{rootMargin:"500px 0px"}) : null;
+
   function mk(v){
     var o = typeof v === "string" ? {id:v} : v;
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "vcard" + (o.wide ? " wide" : "");
-    b.setAttribute("aria-label","Play");
-    b.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+o.id+'/hqdefault.jpg"><span class="vplay"></span>';
-    b.addEventListener("click", function(){
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/"+o.id+"?autoplay=1&playsinline=1&rel=0&modestbranding=1";
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.allowFullscreen = true; f.title = "HARGOUF";
-      b.replaceWith(f); f.className = "vcard live" + (o.wide ? " wide" : "");
+    var card = document.createElement("div");
+    card.className = "vcard" + (o.wide ? " wide" : "");
+    var holder = document.createElement("div"); holder.className = "vholder";
+    var face = document.createElement("button");
+    face.type = "button"; face.className = "vface"; face.setAttribute("aria-label","Play");
+    face.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+o.id+'/hqdefault.jpg"><span class="vplay"></span>';
+    card.appendChild(holder); card.appendChild(face);
+    var player=null, ready=false, started=false, wantPlay=false;
+    function create(){
+      player = new YT.Player(holder,{
+        host:"https://www.youtube-nocookie.com", videoId:o.id,
+        playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,fs:0,iv_load_policy:3,disablekb:1,origin:location.origin},
+        events:{
+          onReady:function(){ ready=true; if(wantPlay) player.playVideo(); },
+          onStateChange:function(e){ face.classList.toggle("hide", e.data===1 || e.data===3); }
+        }
+      });
+    }
+    card._init=function(){ if(started) return; started=true; apiReady ? create() : queue.push(create); };
+    face.addEventListener("click",function(){
+      if(ready){ player.playVideo(); } else { wantPlay=true; card._init(); }
     });
-    return b;
+    if(io) io.observe(card); else card._init();
+    return card;
   }
   [["showreel","Showreel"],["montages","Montages"],["live","Live"]].forEach(function(p){
     var list = VIDEOS[p[0]]||[]; if(!list.length) return;
