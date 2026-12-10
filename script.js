@@ -53,7 +53,7 @@ const CONFIG = {
 const $ = (s, r = document) => r.querySelector(s);
 
 /* --- Portrait --- */
-$("#portraitImg").src = `img/${CONFIG.portrait}`;
+if ($("#portraitImg")) $("#portraitImg").src = `img/${CONFIG.portrait}`;
 
 /* --- Langue --- */
 let lang = "fr"; // le français est la langue principale
@@ -102,11 +102,11 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
   const v = e.target;
   if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
 }), { threshold: 0.5 });
-CONFIG.reels.forEach((s) => makeReel(s, $("#reels")));
-CONFIG.betounsiReels.forEach((s) => makeReel(s, $("#betounsiReels")));
+if ($("#reels")) CONFIG.reels.forEach((s) => makeReel(s, $("#reels")));
+if ($("#betounsiReels")) CONFIG.betounsiReels.forEach((s) => makeReel(s, $("#betounsiReels")));
 
 /* --- Show YouTube --- */
-if (CONFIG.showYoutubeId) {
+if (CONFIG.showYoutubeId && $("#showVideo")) {
   const box = $("#showVideo");
   box.hidden = false;
   box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${CONFIG.showYoutubeId}?rel=0" title="HARGOUF Live Show" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
@@ -123,7 +123,7 @@ function addImages(list, dir, host) {
     host.appendChild(img);
   });
 }
-CONFIG.gallery.forEach((g) => {
+if ($("#gallery")) CONFIG.gallery.forEach((g) => {
   const fig = document.createElement("figure");
   const img = new Image();
   img.loading = "lazy"; img.decoding = "async"; img.alt = g.fr;
@@ -135,7 +135,7 @@ CONFIG.gallery.forEach((g) => {
   fig.onclick = () => openBox(img.src, cap.textContent);
   $("#gallery").appendChild(fig);
 });
-CONFIG.reviews.forEach((r, i) => {
+if ($("#reviews")) CONFIG.reviews.forEach((r, i) => {
   const card = document.createElement("article");
   card.className = "review" + (i === 0 ? " featured" : "");
   const q = document.createElement("blockquote");
@@ -147,13 +147,15 @@ CONFIG.reviews.forEach((r, i) => {
 });
 
 const box = $("#lightbox");
-function openBox(src, caption = "") { $("img", box).src = src; $("figcaption", box).textContent = caption; box.hidden = false; }
-box.addEventListener("click", () => (box.hidden = true));
-addEventListener("keydown", (e) => e.key === "Escape" && (box.hidden = true));
+function openBox(src, caption = "") { if (!box) return; $("img", box).src = src; $("figcaption", box).textContent = caption; box.hidden = false; }
+if (box) {
+  box.addEventListener("click", () => (box.hidden = true));
+  addEventListener("keydown", (e) => e.key === "Escape" && (box.hidden = true));
+}
 
 /* --- Avis vocaux --- */
 const players = [];
-CONFIG.audioReviews.forEach((a) => {
+if ($("#reviews")) CONFIG.audioReviews.forEach((a) => {
   const card = document.createElement("article");
   card.className = "review voice";
   const audio = new Audio();
