@@ -190,3 +190,37 @@ const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll(".reveal").forEach((el) => rv.observe(el));
 
 setLang(lang);
+
+
+/* Menu burger (téléphone) */
+(function(){
+  var nav=document.getElementById('nav'),b=document.getElementById('burger');
+  if(!nav||!b)return;
+  function close(){nav.classList.remove('open');b.setAttribute('aria-expanded','false')}
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+  nav.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',close)});
+  window.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+
+/* Logo : le fond sombre devient réellement transparent (même rendu PC / téléphone) */
+(function(){
+  document.querySelectorAll('.brand img,.hero-logo').forEach(function(img){
+    function run(){
+      try{
+        var w=img.naturalWidth,h=img.naturalHeight;if(!w||!h)return;
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+        var cx=cv.getContext('2d');cx.drawImage(img,0,0);
+        var d=cx.getImageData(0,0,w,h),p=d.data;
+        for(var i=0;i<p.length;i+=4){
+          var m=Math.max(p[i],p[i+1],p[i+2]);
+          var a=(m-45)/70;a=a<0?0:a>1?1:a;
+          p[i+3]=Math.round(p[i+3]*a);
+        }
+        cx.putImageData(d,0,0);
+        img.src=cv.toDataURL('image/png');
+        img.classList.add('keyed');
+      }catch(e){}
+    }
+    if(img.complete&&img.naturalWidth)run();else img.addEventListener('load',run,{once:true});
+  });
+})();
