@@ -193,3 +193,11 @@ h2.center{text-align:center;margin-bottom:44px}
   .links .pill{margin-top:16px;text-align:center;border-bottom:1px solid var(--gold)}
 }
 .brand img.keyed,.hero-logo.keyed{mix-blend-mode:normal;filter:none}
+
+/* --- Téléphone v3 : vidéo derrière les boutons, plus de grand vide --- */
+@media(max-width:700px){
+  .hero{min-height:0;padding-bottom:44px}
+  .hero-video{position:absolute;order:0;left:0;bottom:0;top:auto;width:100%;max-width:none;height:auto;aspect-ratio:16/9;margin:0;opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 80%,transparent)}
+  .hero .btn,.hero .cta{position:relative;z-index:1}
+  #intro.sec{padding-top:44px}
+}
