@@ -59,11 +59,11 @@
         <div class="vgrid one" id="gridShowreel"></div>
       </div>
       <div class="vblock" id="blkMontages" hidden>
-        <h2 class="vh" data-fr="Montages" data-en="Highlights">Montages</h2>
+        <h2 class="vh" data-fr="Moments forts" data-en="Highlights">Moments forts</h2>
         <div class="vgrid" id="gridMontages"></div>
       </div>
       <div class="vblock" id="blkLive" hidden>
-        <h2 class="vh" data-fr="Live" data-en="Live">Live</h2>
+        <h2 class="vh" data-fr="Sur scène" data-en="On stage">Sur scène</h2>
         <div class="vgrid" id="gridLive"></div>
       </div>
 
@@ -112,7 +112,10 @@ var VIDEOS = {
     var face = document.createElement("button");
     face.type = "button"; face.className = "vface"; face.setAttribute("aria-label","Play");
     face.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+o.id+'/hqdefault.jpg"><span class="vplay"></span>';
-    card.appendChild(holder); card.appendChild(face);
+    var box = document.createElement("div"); box.className = "vbox";
+    var close = document.createElement("button");
+    close.type = "button"; close.className = "vclose"; close.setAttribute("aria-label","Close"); close.innerHTML = "&times;";
+    box.appendChild(holder); box.appendChild(face); box.appendChild(close); card.appendChild(box);
     var player=null, ready=false, started=false, wantPlay=false;
     function create(){
       player = new YT.Player(holder,{
@@ -120,12 +123,17 @@ var VIDEOS = {
         playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,fs:0,iv_load_policy:3,disablekb:1,origin:location.origin},
         events:{
           onReady:function(){ ready=true; if(wantPlay) player.playVideo(); },
-          onStateChange:function(e){ face.classList.toggle("hide", e.data===1 || e.data===3); }
+          onStateChange:function(e){ face.classList.toggle("hide", e.data===1 || e.data===3); if(e.data===0) closeFull(); }
         }
       });
     }
+    function openFull(){ box.classList.add("full"); document.documentElement.classList.add("vlock"); }
+    function closeFull(){ if(player && ready){ try{player.pauseVideo();}catch(e){} } box.classList.remove("full"); document.documentElement.classList.remove("vlock"); face.classList.remove("hide"); }
+    close.addEventListener("click",function(e){ e.stopPropagation(); closeFull(); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape" && box.classList.contains("full")) closeFull(); });
     card._init=function(){ if(started) return; started=true; apiReady ? create() : queue.push(create); };
     face.addEventListener("click",function(){
+      openFull();
       if(ready){ player.playVideo(); } else { wantPlay=true; card._init(); }
     });
     if(io) io.observe(card); else card._init();
