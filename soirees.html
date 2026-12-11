@@ -104,33 +104,59 @@ var VIDEOS = {
     es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); e.target._init(); } });
   },{rootMargin:"500px 0px"}) : null;
 
+  function fmt(t){ t=Math.max(0,Math.floor(t||0)); return Math.floor(t/60)+":"+("0"+(t%60)).slice(-2); }
   function mk(v){
     var o = typeof v === "string" ? {id:v} : v;
     var card = document.createElement("div");
     card.className = "vcard" + (o.wide ? " wide" : "");
-    var holder = document.createElement("div"); holder.className = "vholder";
-    var face = document.createElement("button");
-    face.type = "button"; face.className = "vface"; face.setAttribute("aria-label","Play");
-    face.innerHTML = '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+o.id+'/hqdefault.jpg"><span class="vplay"></span>';
-    var box = document.createElement("div"); box.className = "vbox";
-    var close = document.createElement("button");
-    close.type = "button"; close.className = "vclose"; close.setAttribute("aria-label","Close"); close.innerHTML = "&times;";
-    box.appendChild(holder); box.appendChild(face); box.appendChild(close); card.appendChild(box);
-    var player=null, ready=false, started=false, wantPlay=false;
+    card.innerHTML =
+      '<div class="vbox"><div class="vstage">'+
+        '<div class="vholder"><div class="vtarget"></div></div>'+
+        '<div class="vm t"></div><div class="vm b"></div>'+
+        '<button type="button" class="vshield" aria-label="Pause"></button>'+
+        '<button type="button" class="vface" aria-label="Play"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+o.id+'/hqdefault.jpg"><span class="vplay"></span></button>'+
+        '<div class="vbar"><span class="tc">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="Position"><span class="td">0:00</span></div>'+
+      '</div><button type="button" class="vclose" aria-label="Close">&times;</button></div>';
+    var box=card.querySelector(".vbox"), face=card.querySelector(".vface"), shield=card.querySelector(".vshield"),
+        close=card.querySelector(".vclose"), rng=card.querySelector(".vbar input"),
+        tc=card.querySelector(".tc"), td=card.querySelector(".td"), target=card.querySelector(".vtarget");
+    var player=null, ready=false, started=false, wantPlay=false, state=-1, drag=false, timer=null;
+    function paint(){
+      if(!ready||drag) return;
+      var d=player.getDuration()||0, c=player.getCurrentTime()||0;
+      if(d){ rng.value=Math.round(c/d*1000); rng.style.setProperty("--p",(c/d*100)+"%"); }
+      tc.textContent=fmt(c); td.textContent=fmt(d);
+    }
     function create(){
-      player = new YT.Player(holder,{
-        host:"https://www.youtube-nocookie.com", videoId:o.id,
+      player = new YT.Player(target,{
+        host:"https://www.youtube-nocookie.com", videoId:o.id, width:"100%", height:"100%",
         playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,fs:0,iv_load_policy:3,disablekb:1,origin:location.origin},
         events:{
           onReady:function(){ ready=true; if(wantPlay) player.playVideo(); },
-          onStateChange:function(e){ face.classList.toggle("hide", e.data===1 || e.data===3); if(e.data===0) closeFull(); }
+          onStateChange:function(e){
+            state=e.data;
+            face.classList.toggle("hide", state===1 || state===3);
+            if(state===0) closeFull();
+          }
         }
       });
     }
-    function openFull(){ box.classList.add("full"); document.documentElement.classList.add("vlock"); }
-    function closeFull(){ if(player && ready){ try{player.pauseVideo();}catch(e){} } box.classList.remove("full"); document.documentElement.classList.remove("vlock"); face.classList.remove("hide"); }
+    function openFull(){ box.classList.add("full"); document.documentElement.classList.add("vlock"); clearInterval(timer); timer=setInterval(paint,250); }
+    function closeFull(){
+      clearInterval(timer);
+      if(player && ready){ try{player.pauseVideo(); player.seekTo(0,true);}catch(e){} }
+      box.classList.remove("full"); document.documentElement.classList.remove("vlock"); face.classList.remove("hide");
+      rng.value=0; rng.style.setProperty("--p","0%"); tc.textContent="0:00";
+    }
     close.addEventListener("click",function(e){ e.stopPropagation(); closeFull(); });
     document.addEventListener("keydown",function(e){ if(e.key==="Escape" && box.classList.contains("full")) closeFull(); });
+    shield.addEventListener("click",function(){ if(!ready) return; if(state===1) player.pauseVideo(); else player.playVideo(); });
+    rng.addEventListener("pointerdown",function(){ drag=true; });
+    rng.addEventListener("input",function(){
+      if(!ready) return; var d=player.getDuration()||0; var t=rng.value/1000*d;
+      rng.style.setProperty("--p",(rng.value/10)+"%"); tc.textContent=fmt(t); player.seekTo(t,true);
+    });
+    ["pointerup","pointercancel","change"].forEach(function(n){ rng.addEventListener(n,function(){ drag=false; }); });
     card._init=function(){ if(started) return; started=true; apiReady ? create() : queue.push(create); };
     face.addEventListener("click",function(){
       openFull();

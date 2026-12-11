@@ -217,17 +217,30 @@ h2.center{text-align:center;margin-bottom:44px}
 .vplay::after{content:"";position:absolute;left:25px;top:19px;border-left:19px solid #1a0a10;border-top:13px solid transparent;border-bottom:13px solid transparent}
 @media(max-width:860px){.vgrid{grid-template-columns:repeat(2,1fr);gap:12px}}
 
-/* --- Lecteur propre : seulement le bouton lecture --- */
-.vcard .vholder,.vcard .vholder iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vface{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;transition:opacity .25s}
-.vface.hide{opacity:0;pointer-events:none}
-
-/* --- Lecture plein écran + recadrage de l'en-tête YouTube --- */
+/* --- Lecteur vidéo : plein écran, sans habillage YouTube --- */
 .vbox{position:absolute;inset:0;overflow:hidden;background:#000}
-.vbox.full{position:fixed;z-index:300;inset:0;border-radius:0}
-.vholder{overflow:hidden}
-.vholder iframe{transform:scale(1.16);transform-origin:50% 100%}
-.vclose{display:none;position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid #c9a24b88;background:#08060acc;color:var(--gold-2);font-size:28px;line-height:1;cursor:pointer}
+.vbox.full{position:fixed;inset:0;z-index:300}
+.vstage{position:absolute;inset:0;overflow:hidden;background:#000}
+.vbox.full .vstage{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,56.25vh);width:min(100vw,calc(100dvh*9/16));aspect-ratio:9/16}
+.vcard.wide .vbox.full .vstage{width:min(100vw,177.7vh);width:min(100vw,calc(100dvh*16/9));aspect-ratio:16/9}
+.vholder,.vholder iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+.vm{position:absolute;left:0;right:0;background:#000;z-index:3;pointer-events:none}
+.vm.t{top:0;height:10%}
+.vm.b{bottom:0;height:13%}
+.vcard.wide .vm.t{height:15%}
+.vcard.wide .vm.b{height:14%}
+.vshield{position:absolute;inset:0;z-index:4;background:transparent;border:0;padding:0;cursor:pointer}
+.vface{position:absolute;inset:0;z-index:5;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;transition:opacity .25s}
+.vface.hide{opacity:0;pointer-events:none}
+.vbar{display:none;position:absolute;left:12px;right:12px;bottom:12px;z-index:6;align-items:center;gap:10px;color:var(--ivory);font-size:.72rem;letter-spacing:.06em}
+.vbox.full .vbar{display:flex}
+.vbar input{flex:1;height:26px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:none}
+.vbar input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold) var(--p,0%),#ffffff40 var(--p,0%))}
+.vbar input::-moz-range-track{height:4px;border-radius:4px;background:#ffffff40}
+.vbar input::-moz-range-progress{height:4px;border-radius:4px;background:var(--gold)}
+.vbar input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--gold-2);border:0;box-shadow:0 0 0 4px #c9a24b44}
+.vbar input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold-2);border:0}
+.vbar span{min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+.vclose{display:none;position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:7;width:44px;height:44px;border-radius:50%;border:1px solid #c9a24b88;background:#08060acc;color:var(--gold-2);font-size:28px;line-height:1;cursor:pointer}
 .vbox.full .vclose{display:block}
 html.vlock,html.vlock body{overflow:hidden}
-.vbox.full .vface img{object-fit:contain}
