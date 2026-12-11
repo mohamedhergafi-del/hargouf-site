@@ -25,6 +25,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.vnative{display:block;width:100%;max-height:82vh;margin:0 auto;border:1px solid #c9a24b33;border-radius:14px;background:#000}
+</style>
 </head>
 <body>
 
@@ -56,7 +59,11 @@
 
       <div class="vblock" id="blkShowreel" hidden>
         <h2 class="vh" data-fr="Showreel" data-en="Showreel">Showreel</h2>
-        <div class="vgrid one" id="gridShowreel"></div>
+        <div class="vgrid one" id="gridShowreel">
+          <video id="showreelVid" class="vnative" controls playsinline preload="metadata" controlslist="nodownload">
+            <source src="videos/showreel.mp4#t=0.1" type="video/mp4">
+          </video>
+        </div>
       </div>
       <div class="vblock" id="blkMontages" hidden>
         <h2 class="vh" data-fr="Moments forts" data-en="Highlights">Moments forts</h2>
@@ -91,7 +98,7 @@
 var VIDEOS = {
   showreel: [],
   montages: ["p4rGJhhgp6I","6MCZPPIZYu0","SNTqXphKk5E","njDDxS_Y1HY"],
-  live:     ["uZVLFA6pqUs","_n3nRo9uHaY"]
+  live:     ["5yK1K9a1OK8","ZL_cpmThwqg","uZVLFA6pqUs","_n3nRo9uHaY"]
 };
 (function(){
   var apiReady=false, queue=[];
@@ -163,6 +170,18 @@ var VIDEOS = {
     if(io) io.observe(card); else card._init();
     return card;
   }
+  /* Showreel : fichier vidéo du site (videos/showreel.mp4), sans YouTube. Caché tant que le fichier n'existe pas. */
+  (function(){
+    var v=document.getElementById("showreelVid"), k=document.getElementById("blkShowreel");
+    if(!v||!k) return;
+    function show(){
+      if(v.videoWidth && v.videoHeight){ v.style.maxWidth=Math.round(v.videoWidth/v.videoHeight*window.innerHeight*0.82)+"px"; }
+      k.hidden=false;
+    }
+    v.addEventListener("loadedmetadata",show);
+    if(v.readyState>=1) show();
+    v.querySelector("source").addEventListener("error",function(){ k.hidden=true; });
+  })();
   [["showreel","Showreel"],["montages","Montages"],["live","Live"]].forEach(function(p){
     var list = VIDEOS[p[0]]||[]; if(!list.length) return;
     var g = document.getElementById("grid"+p[1]), k = document.getElementById("blk"+p[1]);
