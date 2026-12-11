@@ -224,3 +224,6 @@ setLang(lang);
     if(img.complete&&img.naturalWidth)run();else img.addEventListener('load',run,{once:true});
   });
 })();
+
+/* Musique d'ambiance (icône à gauche) : le fichier music.js est chargé ici */
+(function(){var s=document.createElement("script");s.src="music.js";s.defer=true;document.body.appendChild(s);})();
