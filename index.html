@@ -144,6 +144,30 @@
     </ol>
     <p class="shared" data-fr="HARGOUF a également partagé la scène avec" data-en="HARGOUF has also shared the stage with">HARGOUF a également partagé la scène avec</p>
     <div class="names"><span>Wael Jassar</span><span>Hussein Al Deek</span><span>Hani Shaker</span><span>Ihab Tawfik</span></div>
+    <div class="collabs" id="collabs" hidden>
+      <figure><img src="img/artiste-1.jpg" alt="HARGOUF"></figure>
+      <figure><img src="img/artiste-2.jpg" alt="HARGOUF"></figure>
+      <figure><img src="img/artiste-3.jpg" alt="HARGOUF"></figure>
+      <figure><img src="img/artiste-4.jpg" alt="HARGOUF"></figure>
+    </div>
+    <script>
+    (function(){
+      var wrap=document.getElementById("collabs"); if(!wrap) return;
+      var figs=[].slice.call(wrap.querySelectorAll("figure"));
+      function check(){ if(wrap.querySelector("figure")) wrap.hidden=false; else wrap.hidden=true; }
+      figs.forEach(function(f){
+        var i=f.querySelector("img");
+        i.addEventListener("error",function(){ f.remove(); check(); });
+        i.addEventListener("load",check);
+        if(i.complete){ if(i.naturalWidth) check(); else { f.remove(); check(); } }
+      });
+      wrap.addEventListener("click",function(e){
+        var i=e.target.closest("img"); if(!i) return;
+        var box=document.getElementById("lightbox"); if(!box) return;
+        box.querySelector("img").src=i.src; var c=box.querySelector("figcaption"); if(c) c.textContent=""; box.hidden=false;
+      });
+    })();
+    </script>
   </div>
 </section>
 
