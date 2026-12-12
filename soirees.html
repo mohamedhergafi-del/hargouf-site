@@ -122,6 +122,10 @@ var VIDEOS = {
     var box=card.querySelector(".vbox"), face=card.querySelector(".vface"), shield=card.querySelector(".vshield"),
         close=card.querySelector(".vclose"), rng=card.querySelector(".vbar input"),
         tc=card.querySelector(".tc"), td=card.querySelector(".td"), target=card.querySelector(".vtarget");
+    var stage=card.querySelector(".vstage"), W0=o.wide?960:540;
+    function fit(){ var w=stage.clientWidth; if(w) stage.style.setProperty("--s",(w/W0).toFixed(4)); }
+    if("ResizeObserver" in window){ new ResizeObserver(fit).observe(stage); }
+    window.addEventListener("resize",fit); fit();
     var player=null, ready=false, started=false, wantPlay=false, state=-1, drag=false, timer=null;
     function paint(){
       if(!ready||drag) return;
@@ -131,12 +135,12 @@ var VIDEOS = {
     }
     function create(){
       player = new YT.Player(target,{
-        host:"https://www.youtube-nocookie.com", videoId:o.id, width:"100%", height:"100%",
-        playerVars:{playsinline:1,controls:0,rel:0,modestbranding:1,fs:0,iv_load_policy:3,disablekb:1,origin:location.origin},
+        host:"https://www.youtube-nocookie.com", videoId:o.id, width:W0, height:(W0===540?960:540),
+        playerVars:{vq:"hd1080",playsinline:1,controls:0,rel:0,modestbranding:1,fs:0,iv_load_policy:3,disablekb:1,origin:location.origin},
         events:{
-          onReady:function(){ ready=true; if(wantPlay) player.playVideo(); },
+          onReady:function(){ ready=true; try{player.setPlaybackQuality("hd1080");}catch(e){} if(wantPlay) player.playVideo(); },
           onStateChange:function(e){
-            state=e.data;
+            state=e.data; if(state===1){ try{player.setPlaybackQuality("hd1080");}catch(e){} }
             face.classList.toggle("hide", state===1 || state===3);
             if(state===0) closeFull();
           }
