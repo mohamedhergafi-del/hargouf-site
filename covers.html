@@ -26,9 +26,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.vgrid.wides{grid-template-columns:repeat(2,1fr)}
+.vgrid.wides{grid-template-columns:repeat(3,1fr);gap:12px}
+.vgrid.wides .vplay{transform:scale(.72)}
 .vgrid.wides .vcard.wide{grid-column:auto;max-width:none;margin:0}
-@media(max-width:700px){.vgrid.wides{grid-template-columns:1fr}}
+@media(max-width:700px){.vgrid.wides{grid-template-columns:repeat(2,1fr);gap:10px}.vgrid.wides .vplay{transform:scale(.55)}}
 </style>
 </head>
 <body>
