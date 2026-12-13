@@ -279,3 +279,5 @@ html.vlock,html.vlock body{overflow:hidden}
 .presskit .soon[hidden]{display:none}
 .btn.disabled{opacity:.4;pointer-events:none;filter:grayscale(.4)}
 @media(max-width:560px){.solo-tiles{gap:8px}.solo-tiles .tile{padding:14px 6px}.solo-tiles .tile span{font-size:.62rem;letter-spacing:.06em}}
+.pk-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.pk-btns .btn{margin-top:0;min-width:210px;text-align:center}
