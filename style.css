@@ -256,3 +256,26 @@ html.vlock,html.vlock body{overflow:hidden}
 .collabs figure{margin:0;width:clamp(58px,19vw,92px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid #c9a24b88;box-shadow:0 4px 18px #0007;flex:none;cursor:zoom-in}
 .collabs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .collabs figure:hover img{transform:scale(1.08)}
+
+/* --- Solo Show, pionnier, Press Kit --- */
+.solo-title{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,4vw,2rem);color:var(--gold-2);margin:6px 0 20px;letter-spacing:.02em}
+.solo-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.solo-tiles .tile{border:1px solid #c9a24b55;border-radius:14px;padding:16px 10px;text-align:center;background:linear-gradient(180deg,#6b0f2433,transparent)}
+.solo-tiles .tile b{display:block;font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:1;color:var(--gold-2);margin-bottom:8px}
+.solo-tiles .tile span{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.solo-note{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 24px}
+.solo-end{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold-2);margin-top:14px}
+.pioneer{position:relative;border:1px solid #c9a24b66;border-radius:18px;padding:30px 26px 22px;margin:28px 0 40px;background:linear-gradient(135deg,#6b0f2455,#08060a 70%)}
+.pioneer .year{position:absolute;top:-16px;left:24px;font-family:var(--serif);font-size:1.05rem;letter-spacing:.14em;padding:4px 16px;border-radius:99px;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#1a0a10;font-weight:600}
+.pioneer h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,4.2vw,2.1rem);color:var(--gold-2);margin:6px 0 14px}
+.pioneer p{margin:0 0 10px;line-height:1.7}
+.timeline li.hl b{color:var(--gold-2)}
+.timeline li.hl span{color:var(--gold-2)}
+.presskit{text-align:center;max-width:720px}
+.presskit h2{margin-bottom:14px}
+.presskit p{margin:0 0 10px}
+.presskit .btn{margin-top:18px}
+.presskit .soon{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:10px}
+.presskit .soon[hidden]{display:none}
+.btn.disabled{opacity:.4;pointer-events:none;filter:grayscale(.4)}
+@media(max-width:560px){.solo-tiles{gap:8px}.solo-tiles .tile{padding:14px 6px}.solo-tiles .tile span{font-size:.62rem;letter-spacing:.06em}}
