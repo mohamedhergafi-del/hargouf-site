@@ -90,15 +90,15 @@
     <h2 data-fr="Hargouf Live Show — un spectacle rythmique indépendant." data-en="Hargouf Live Show — an independent rhythmic show.">Hargouf Live Show — un spectacle rythmique indépendant.</h2>
     <h3 class="solo-title" data-fr="Un Solo Percussion Show unique" data-en="A unique Solo Percussion Show">Un Solo Percussion Show unique</h3>
     <div class="solo-tiles">
-      <div class="tile"><b>1</b><span data-fr="artiste sur scène" data-en="artist on stage">artiste sur scène</span></div>
+      <div class="tile"><b>1</b><span data-fr="artiste percussionniste" data-en="percussionist artist">artiste percussionniste</span></div>
       <div class="tile"><b>+</b><span data-fr="instruments de percussion" data-en="percussion instruments">instruments de percussion</span></div>
-      <div class="tile"><b>♪</b><span data-fr="musiques sélectionnées" data-en="selected music">musiques sélectionnées</span></div>
+      <div class="tile"><b>DJ</b><span data-fr="à ses côtés sur scène" data-en="by his side on stage">à ses côtés sur scène</span></div>
     </div>
-    <p class="solo-note" data-fr="Solo Show — ni groupe, ni DJ set." data-en="Solo Show — not a band, not a DJ set.">Solo Show — ni groupe, ni DJ set.</p>
+    <p class="solo-note" data-fr="Solo Percussion Show avec DJ" data-en="Solo Percussion Show with DJ">Solo Percussion Show avec DJ</p>
     <div class="cols">
       <p data-fr="HARGOUF propose une performance musicale solo qui met à l’honneur la richesse des percussions." data-en="HARGOUF presents a solo musical performance that celebrates the richness of percussion.">HARGOUF propose une performance musicale solo qui met à l’honneur la richesse des percussions.</p>
-      <p data-fr="Un seul artiste, plusieurs instruments, une énergie explosive et une interaction directe avec le public." data-en="One artist, several instruments, explosive energy and direct interaction with the audience.">Un seul artiste, plusieurs instruments, une énergie explosive et une interaction directe avec le public.</p>
-      <p data-fr="Accompagné de musiques soigneusement sélectionnées, chaque show devient une expérience rythmique vivante et immersive." data-en="Accompanied by carefully selected music, every show becomes a lively, immersive rhythmic experience.">Accompagné de musiques soigneusement sélectionnées, chaque show devient une expérience rythmique vivante et immersive.</p>
+      <p data-fr="Un artiste percussionniste, plusieurs instruments, une énergie explosive et une interaction directe avec le public." data-en="One percussionist, several instruments, explosive energy and direct interaction with the audience.">Un artiste percussionniste, plusieurs instruments, une énergie explosive et une interaction directe avec le public.</p>
+      <p data-fr="Accompagné d’un DJ et de musiques soigneusement sélectionnées, chaque show devient une expérience rythmique vivante et immersive." data-en="Accompanied by a DJ and carefully selected music, every show becomes a lively, immersive rhythmic experience.">Accompagné d’un DJ et de musiques soigneusement sélectionnées, chaque show devient une expérience rythmique vivante et immersive.</p>
     </div>
     <p class="solo-end" data-fr="Un spectacle pensé pour faire vibrer tous les publics." data-en="A show designed to make every audience vibrate.">Un spectacle pensé pour faire vibrer tous les publics.</p>
     <div class="video-feature" id="showVideo" hidden></div>
@@ -147,7 +147,7 @@
       <span class="year">2020</span>
       <h3 data-fr="Premier Solo Percussion Show en Tunisie" data-en="First Solo Percussion Show in Tunisia">Premier Solo Percussion Show en Tunisie</h3>
       <p data-fr="En 2020, HARGOUF affirme sa place de pionnier en lançant son propre concept de Solo Percussion Show en Tunisie." data-en="In 2020, HARGOUF established his place as a pioneer by launching his own Solo Percussion Show concept in Tunisia.">En 2020, HARGOUF affirme sa place de pionnier en lançant son propre concept de Solo Percussion Show en Tunisie.</p>
-      <p data-fr="Un spectacle original porté par un seul artiste, plusieurs instruments de percussion et une performance musicale accompagnée de DJ tracks." data-en="An original show carried by a single artist, several percussion instruments and a musical performance accompanied by DJ tracks.">Un spectacle original porté par un seul artiste, plusieurs instruments de percussion et une performance musicale accompagnée de DJ tracks.</p>
+      <p data-fr="Un spectacle original porté par un artiste percussionniste, plusieurs instruments de percussion et un DJ qui accompagne la performance sur scène." data-en="An original show led by a percussionist, several percussion instruments and a DJ who accompanies the performance on stage.">Un spectacle original porté par un artiste percussionniste, plusieurs instruments de percussion et un DJ qui accompagne la performance sur scène.</p>
       <p data-fr="Une approche artistique qui a marqué une nouvelle étape dans l’univers du spectacle événementiel tunisien." data-en="An artistic approach that marked a new stage in the world of Tunisian event entertainment.">Une approche artistique qui a marqué une nouvelle étape dans l’univers du spectacle événementiel tunisien.</p>
     </div>
     <ol class="timeline">
@@ -204,22 +204,29 @@
     <h2 data-fr="Press Kit" data-en="Press Kit">Press Kit</h2>
     <p data-fr="Retrouvez l’univers artistique de HARGOUF dans son dossier de présentation professionnel." data-en="Discover HARGOUF’s artistic world in his professional presentation file.">Retrouvez l’univers artistique de HARGOUF dans son dossier de présentation professionnel.</p>
     <p data-fr="Biographie, parcours, distinctions, collaborations, photos officielles et présentation du spectacle." data-en="Biography, career, awards, collaborations, official photos and show presentation.">Biographie, parcours, distinctions, collaborations, photos officielles et présentation du spectacle.</p>
-    <a class="btn gold wide disabled" id="pressBtn" aria-disabled="true" data-fr="Télécharger le Press Kit" data-en="Download the Press Kit">Télécharger le Press Kit</a>
+    <div class="pk-btns">
+      <a class="btn gold disabled" id="pressFR" aria-disabled="true" data-file="HARGOUF-Press-Kit.pdf">Télécharger · Français</a>
+      <a class="btn gold disabled" id="pressEN" aria-disabled="true" data-file="HARGOUF-Press-Kit-EN.pdf">Download · English</a>
+    </div>
     <p class="soon" id="pressSoon" data-fr="Bientôt disponible" data-en="Coming soon">Bientôt disponible</p>
   </div>
 </section>
 <script>
-/* Press Kit : le bouton ne s'active que si le fichier PDF existe vraiment sur le site (HARGOUF-Press-Kit.pdf à la racine). */
+/* Press Kit : chaque bouton ne s'active que si son fichier PDF existe sur le site (racine). */
 (function(){
-  var URL_PDF="HARGOUF-Press-Kit.pdf", b=document.getElementById("pressBtn"), s=document.getElementById("pressSoon");
-  if(!b||!window.fetch) return;
-  fetch(URL_PDF,{method:"HEAD",cache:"no-store"}).then(function(r){
-    var t=(r.headers.get("content-type")||"").toLowerCase();
-    if(r.ok && t.indexOf("pdf")!==-1){
-      b.href=URL_PDF; b.setAttribute("download","HARGOUF-Press-Kit.pdf"); b.target="_blank"; b.rel="noopener";
-      b.classList.remove("disabled"); b.removeAttribute("aria-disabled"); if(s) s.hidden=true;
-    }
-  }).catch(function(){});
+  var s=document.getElementById("pressSoon"), any=false;
+  ["pressFR","pressEN"].forEach(function(id){
+    var b=document.getElementById(id); if(!b||!window.fetch) return;
+    var f=b.getAttribute("data-file");
+    fetch(f,{method:"HEAD",cache:"no-store"}).then(function(r){
+      var t=(r.headers.get("content-type")||"").toLowerCase();
+      if(r.ok && t.indexOf("pdf")!==-1){
+        b.href=f; b.setAttribute("download",f); b.target="_blank"; b.rel="noopener";
+        b.classList.remove("disabled"); b.removeAttribute("aria-disabled");
+        if(s) s.hidden=true;
+      }
+    }).catch(function(){});
+  });
 })();
 </script>
 
